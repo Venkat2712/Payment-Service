@@ -1,5 +1,6 @@
 package com.product.paymentservice.services;
 
+import com.product.paymentservice.configs.Configs;
 import com.stripe.Stripe;
 import com.stripe.exception.StripeException;
 import com.stripe.model.PaymentLink;
@@ -10,9 +11,14 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class StripeGateway implements PaymentService {
+    Configs configs;
+    StripeGateway(Configs configs) {
+        this.configs = configs;
+    }
+
     @Override
     public String generatePaymentGatewayLink() throws StripeException {
-        Stripe.apiKey = "sk_test_51Rz0soFxK6dQkbMRscE9pPAI59JgMBd57QqZfvUx05u6LCxxtgwuoMI11rrErDzS6jeKcpWP3r1stEdU1mmRfBuU00l2aPkJjm";
+        Stripe.apiKey = configs.stripekey;
 
         PriceCreateParams params =
                 PriceCreateParams.builder()
